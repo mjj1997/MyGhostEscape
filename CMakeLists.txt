@@ -54,7 +54,7 @@ add_library(MyGhostEscape::MyGhostEscape_warnings ALIAS MyGhostEscape_warnings)
 #add_library(MyGhostEscape::MyGhostEscape_warnings INTERFACE IMPORTED)
 
 # configure files based on CMake configuration options
-add_subdirectory(configured_files)
+# add_subdirectory(configured_files)
 
 # Adding the src:
 add_subdirectory(src)
