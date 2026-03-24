@@ -10,10 +10,7 @@ function(MyGhostEscape_setup_dependencies)
 
   find_package(SDL3 CONFIG REQUIRED)
   find_package(SDL3_image CONFIG REQUIRED)
-
-  list(APPEND CMAKE_PREFIX_PATH "G:/src/SDL3_mixer")
   find_package(SDL3_mixer CONFIG REQUIRED)
-
   find_package(SDL3_ttf CONFIG REQUIRED)
   find_package(glm CONFIG REQUIRED)
 

@@ -19,11 +19,10 @@ target_sources(
 
 target_link_libraries(
   GhostEscape
-  PRIVATE $<TARGET_NAME_IF_EXISTS:SDL3::SDL3main>
-          $<IF:$<TARGET_EXISTS:SDL3::SDL3>,SDL3::SDL3,SDL3::SDL3-static>
-          $<IF:$<TARGET_EXISTS:SDL3_image::SDL3_image>,SDL3_image::SDL3_image,SDL3_image::SDL3_image-static>
-          $<IF:$<TARGET_EXISTS:SDL3_mixer::SDL3_mixer>,SDL3_mixer::SDL3_mixer,SDL3_mixer::SDL3_mixer-static>
-          $<IF:$<TARGET_EXISTS:SDL3_ttf::SDL3_ttf>,SDL3_ttf::SDL3_ttf,SDL3_ttf::SDL3_ttf-static>
+  PRIVATE SDL3::SDL3
+          SDL3_image::SDL3_image
+          SDL3_mixer::SDL3_mixer
+          SDL3_ttf::SDL3_ttf
           glm::glm)
 
 # 1. 定义资源目录
