@@ -61,4 +61,7 @@ private:
 
     SDL_Window* m_window{ nullptr };
     SDL_Renderer* m_renderer{ nullptr };
+    MIX_Mixer* m_mixer{ nullptr };
+    MIX_Track* m_musicTrack{ nullptr };
+    SDL_PropertiesID m_loopProperty{ 0 };
 };

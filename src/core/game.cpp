@@ -20,15 +20,10 @@ void Game::init(std::string_view title, int width, int height)
     // 不需要进行SDL_image初始化
 
     // SDL3_Mixer初始化
-    if (Mix_Init(MIX_INIT_MP3 | MIX_INIT_OGG) != (MIX_INIT_MP3 | MIX_INIT_OGG)) {
+    if (!MIX_Init()) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_Mixer初始化失败: %s\n", SDL_GetError());
         m_isRunning = false;
     }
-    if (!Mix_OpenAudio(0, NULL)) {
-        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "SDL_Mixer打开音频失败: %s\n", SDL_GetError());
-        m_isRunning = false;
-    }
-    Mix_AllocateChannels(16); // 分配16个音频通道
 
     // SDL3_TTF初始化
     if (!TTF_Init()) {
@@ -49,6 +44,30 @@ void Game::init(std::string_view title, int width, int height)
     }
     // 设置窗口逻辑分辨率
     SDL_SetRenderLogicalPresentation(m_renderer, width, height, SDL_LOGICAL_PRESENTATION_LETTERBOX);
+
+    // 创建混音器
+    m_mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, NULL);
+    if (!m_mixer) {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "创建混音器失败: %s\n", SDL_GetError());
+        m_isRunning = false;
+    }
+    // 创建音乐轨道
+    m_musicTrack = MIX_CreateTrack(m_mixer);
+    if (!m_musicTrack) {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "创建音乐轨道失败: %s\n", SDL_GetError());
+        m_isRunning = false;
+    }
+    // 创建循环属性
+    m_loopProperty = SDL_CreateProperties();
+    if (m_loopProperty == 0) {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "创建循环属性失败: %s\n", SDL_GetError());
+        m_isRunning = false;
+    }
+    SDL_SetNumberProperty(m_loopProperty,
+                          MIX_PROP_PLAY_LOOPS_NUMBER,
+                          -1); // 设置循环属性为 -1，代表无限循环
+    // 设置混音器增益为 0.25， 代表较低音量
+    MIX_SetMixerGain(m_mixer, 0.25f);
 
     // 计算每帧时间
     m_frameTime = 1'000'000'000 / m_FPS;
@@ -129,8 +148,16 @@ void Game::clean()
     // 关闭SDL3_TTF
     TTF_Quit();
     // 关闭SDL3_Mixer
-    Mix_CloseAudio();
-    Mix_Quit();
+    if (m_loopProperty) {
+        SDL_DestroyProperties(m_loopProperty);
+    }
+    if (m_musicTrack) {
+        MIX_DestroyTrack(m_musicTrack);
+    }
+    if (m_mixer) {
+        MIX_DestroyMixer(m_mixer);
+    }
+    MIX_Quit();
     // 销毁窗口与渲染器
     if (m_renderer)
         SDL_DestroyRenderer(m_renderer);
