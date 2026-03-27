@@ -2,7 +2,6 @@
 
 #include "asset_storage.h"
 
-#include <SDL3/SDL.h>
 #include <glm/glm.hpp>
 
 #include <string_view>
@@ -14,7 +13,7 @@ class Scene;
 class Game
 {
 public:
-    ~Game() = default;
+    ~Game();
 
     static Game& instance()
     {
@@ -51,7 +50,7 @@ private:
     Game& operator=(const Game&) = delete;
 
     AssetStorage* m_assetStorage{ nullptr };
-    glm::vec2 m_screenSize{ glm::vec2{ 0.0f } }; // 屏幕尺寸
+    glm::vec2 m_screenSize{ 0.0f }; // 屏幕尺寸
     bool m_isRunning{ true };
     Scene* m_currentScene{ nullptr };
 

@@ -7,6 +7,11 @@
 #include <SDL3_mixer/SDL_mixer.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
+Game::~Game()
+{
+    clean();
+}
+
 void Game::init(std::string_view title, int width, int height)
 {
     m_screenSize = glm::vec2{ width, height };
