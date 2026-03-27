@@ -3,6 +3,7 @@
 #include "defs.h"
 #include "game.h"
 
+#include <algorithm>
 #include <vector>
 
 class Object
