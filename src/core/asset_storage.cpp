@@ -12,12 +12,12 @@ void AssetStorage::clean()
     m_images.clear();
 
     for (const auto& sound : m_sounds) {
-        Mix_FreeChunk(sound.second);
+        MIX_DestroyAudio(sound.second);
     }
     m_sounds.clear();
 
     for (const auto& music : m_musics) {
-        Mix_FreeMusic(music.second);
+        MIX_DestroyAudio(music.second);
     }
     m_musics.clear();
 
@@ -39,7 +39,7 @@ void AssetStorage::loadImage(std::string_view filePath)
 
 void AssetStorage::loadSound(std::string_view filePath)
 {
-    Mix_Chunk* sound = Mix_LoadWAV(filePath.data());
+    MIX_Audio* sound = MIX_LoadAudio(NULL, filePath.data(), true);
     if (sound == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Failed to load sound %s", filePath.data());
         return;
@@ -49,7 +49,7 @@ void AssetStorage::loadSound(std::string_view filePath)
 
 void AssetStorage::loadMusic(std::string_view filePath)
 {
-    Mix_Music* music = Mix_LoadMUS(filePath.data());
+    MIX_Audio* music = MIX_LoadAudio(NULL, filePath.data(), true);
     if (music == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Failed to load music %s", filePath.data());
         return;
@@ -84,7 +84,7 @@ SDL_Texture* AssetStorage::getImage(std::string_view filePath)
     return it->second;
 }
 
-Mix_Chunk* AssetStorage::getSound(std::string_view filePath)
+MIX_Audio* AssetStorage::getSound(std::string_view filePath)
 {
     auto it{ m_sounds.find(std::string{ filePath }) };
 
@@ -101,7 +101,7 @@ Mix_Chunk* AssetStorage::getSound(std::string_view filePath)
     return it->second;
 }
 
-Mix_Music* AssetStorage::getMusic(std::string_view filePath)
+MIX_Audio* AssetStorage::getMusic(std::string_view filePath)
 {
     auto it{ m_musics.find(std::string{ filePath }) };
 

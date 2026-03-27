@@ -23,15 +23,15 @@ public:
     void loadFont(std::string_view filePath, int fontSize);
 
     SDL_Texture* getImage(std::string_view filePath);
-    Mix_Chunk* getSound(std::string_view filePath);
-    Mix_Music* getMusic(std::string_view filePath);
+    MIX_Audio* getSound(std::string_view filePath);
+    MIX_Audio* getMusic(std::string_view filePath);
     TTF_Font* getFont(std::string_view filePath, int fontSize);
 
 private:
     SDL_Renderer* m_renderer{ nullptr };
 
     std::unordered_map<std::string, SDL_Texture*> m_images;
-    std::unordered_map<std::string, Mix_Chunk*> m_sounds;
-    std::unordered_map<std::string, Mix_Music*> m_musics;
+    std::unordered_map<std::string, MIX_Audio*> m_sounds;
+    std::unordered_map<std::string, MIX_Audio*> m_musics;
     std::unordered_map<std::string, TTF_Font*> m_fonts;
 };
