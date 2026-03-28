@@ -5,13 +5,15 @@ void Scene::handleEvents(SDL_Event& event)
     Object::handleEvents(event);
 
     for (auto& child : m_childrenInScreen) {
-        if (child->isActive())
+        if (child->isActive()) {
             child->handleEvents(event);
+        }
     }
 
     for (auto& child : m_childrenInWorld) {
-        if (child->isActive())
+        if (child->isActive()) {
             child->handleEvents(event);
+        }
     }
 }
 
@@ -20,27 +22,29 @@ void Scene::update(float deltaTime)
     Object::update(deltaTime);
 
     for (auto it{ m_childrenInWorld.begin() }; it != m_childrenInWorld.end();) {
-        auto child{ *it };
+        auto* child{ *it };
         if (child->isNeedRemoved()) {
             it = m_childrenInWorld.erase(it);
             child->clean();
             delete child;
         } else {
-            if (child->isActive())
+            if (child->isActive()) {
                 child->update(deltaTime);
+            }
             ++it;
         }
     }
 
     for (auto it{ m_childrenInScreen.begin() }; it != m_childrenInScreen.end();) {
-        auto child{ *it };
+        auto* child{ *it };
         if (child->isNeedRemoved()) {
             it = m_childrenInScreen.erase(it);
             child->clean();
             delete child;
         } else {
-            if (child->isActive())
+            if (child->isActive()) {
                 child->update(deltaTime);
+            }
             ++it;
         }
     }
@@ -51,13 +55,15 @@ void Scene::render()
     Object::render();
 
     for (auto& child : m_childrenInWorld) {
-        if (child->isActive())
+        if (child->isActive()) {
             child->render();
+        }
     }
 
     for (auto& child : m_childrenInScreen) {
-        if (child->isActive())
+        if (child->isActive()) {
             child->render();
+        }
     }
 }
 
